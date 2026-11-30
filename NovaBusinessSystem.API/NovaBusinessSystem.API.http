@@ -4,3 +4,47 @@ GET {{NovaBusinessSystem.API_HostAddress}}/weatherforecast/
 Accept: application/json
 
 ###
+# Controller: PurchaseOrdersController.ListPurchaseOrdersAsync
+@purchaseOrdersRequest = purchaseOrdersRequest
+GET {{NovaBusinessSystem.API_HostAddress}}/api/PurchaseOrders?purchaseOrdersRequest={{purchaseOrdersRequest}}
+Accept: application/json
+
+###
+# Controller: CustomersController.GetAllAsync
+GET {{NovaBusinessSystem.API_HostAddress}}/api/Customers
+Accept: application/json
+
+###
+# Controller: InventoryController.GetLowStockProducts
+@threshold = 1
+GET {{NovaBusinessSystem.API_HostAddress}}/api/Products/Inventory/LowStock?threshold={{threshold}}
+Accept: application/json
+
+###
+# Controller: CustomersController.CreateAsync
+POST {{NovaBusinessSystem.API_HostAddress}}/api/Customers
+Accept: application/json
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": "",
+  "phone": "",
+  "city": "",
+  "status": ""
+}
+
+###
+# Controller: CustomersController.GetByIdAsync
+@id = 1
+GET {{NovaBusinessSystem.API_HostAddress}}/api/Customers/{{id}}
+Accept: application/json
+
+###
+# Controller: EmployeeReportsController.SearchEmployeesAsync
+@request = request
+GET {{NovaBusinessSystem.API_HostAddress}}/api/EmployeeReports/search?request={{request}}
+Accept: application/json
+
+###
