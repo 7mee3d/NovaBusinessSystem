@@ -23,4 +23,14 @@ public class PurchaseOrdersController : ControllerBase
 
         return Ok(purchaseOrders);
     }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<GetPurchaseOrderByIdResultDto>> GetPurchaseOrderById(
+           [FromRoute(Name = "id")] int id
+       )
+    {
+        var purchaseOrders = await _service.GetPurchaseOrderByIDAsync(id);
+
+        return Ok(purchaseOrders);
+    }
 }

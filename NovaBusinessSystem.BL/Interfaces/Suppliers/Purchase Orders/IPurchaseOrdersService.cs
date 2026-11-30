@@ -8,6 +8,7 @@ public interface IPurchaseOrdersService
 {
     
     Task<ListPurchaseOrdersResultDto?> listPurchaseOrdersAsync (ListPurchaseOrdersRequestDto purchaseOrdersRequest ) ; 
+    Task<GetPurchaseOrderByIdResultDto> GetPurchaseOrderByIDAsync(int purchaseOrderId); 
 
     
 }
